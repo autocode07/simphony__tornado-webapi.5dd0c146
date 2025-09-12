@@ -19,16 +19,12 @@ class WebAPIException(Exception):
     def representation(self):
         """Returns a dictionary with the representation of the exception.
         """
-        data = {
-            "type": type(self).__name__
-        }
+        result = {}
         if self.message is not None:
-            data["message"] = self.message
-
+            result['message'] = self.message
         if self.info is not None:
-            data.update(self.info)
-
-        return data
+            result.update(self.info)
+        return result
 
 
 class NotFound(WebAPIException):
