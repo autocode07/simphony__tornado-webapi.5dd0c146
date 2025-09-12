@@ -5,8 +5,6 @@ class WebAPIException(Exception):
     """Base exception for the REST infrastructure
     These are exceptions that can be raised by the handlers.
     """
-    #: HTTP code generally associated to this exception.
-    #: Missing any better info, default is a server error.
     http_code = httpstatus.INTERNAL_SERVER_ERROR
 
     def __init__(self, message=None, **kwargs):
@@ -14,21 +12,16 @@ class WebAPIException(Exception):
         part of the representation as key/value pairs."""
         super().__init__(message)
         self.message = message
-        self.info = kwargs if len(kwargs) else None
+        self.kwargs = kwargs
 
     def representation(self):
         """Returns a dictionary with the representation of the exception.
         """
-        data = {
-            "type": type(self).__name__
-        }
+        result = {}
         if self.message is not None:
-            data["message"] = self.message
-
-        if self.info is not None:
-            data.update(self.info)
-
-        return data
+            result['message'] = self.message
+        result.update(self.kwargs)
+        return result
 
 
 class NotFound(WebAPIException):
