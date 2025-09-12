@@ -63,7 +63,7 @@ class Registry:
 
     def __contains__(self, item):
         """If the registry contains the given item"""
-        return item in self._registered_types
+        return item in self._registered_types or item in self._registered_types.values()
 
     def api_handlers(self, base_urlpath, version="v1"):
         """Returns the API handlers for the interface.
