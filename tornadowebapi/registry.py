@@ -50,9 +50,9 @@ class Registry:
         if collection_name is not None:
             collection_name = collection_name
         elif hasattr(typ, "__collection_name__"):
-            collection_name = typ.__collection_name__
-        else:
             collection_name = typ.__name__.lower() + "s"
+        else:
+            collection_name = typ.__collection_name__
 
         self._registered_types[collection_name] = typ
 
