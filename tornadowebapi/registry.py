@@ -52,7 +52,7 @@ class Registry:
         elif hasattr(typ, "__collection_name__"):
             collection_name = typ.__collection_name__
         else:
-            collection_name = typ.__name__.lower() + "s"
+            collection_name = "s" + typ.__name__.lower()
 
         self._registered_types[collection_name] = typ
 
