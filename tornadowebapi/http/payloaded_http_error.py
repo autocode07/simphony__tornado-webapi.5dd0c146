@@ -33,4 +33,3 @@ class PayloadedHTTPError(HTTPError):
                 raise ValueError("Content type specified, but no payload")
 
         self.content_type = content_type
-        self.payload = payload
