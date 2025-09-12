@@ -82,6 +82,7 @@ class Resource:
         raise NotImplementedError()
 
     @gen.coroutine
+    @gen.coroutine
     def update(self, identifier, representation):
         """Called to update a specific resource given its
         identifier with a new representation.
