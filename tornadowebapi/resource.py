@@ -137,6 +137,7 @@ class Resource:
         raise NotImplementedError()
 
     @gen.coroutine
+    @gen.coroutine
     def exists(self, identifier):
         """Returns True if the resource with a given identifier
         exists. False otherwise.
@@ -152,10 +153,9 @@ class Resource:
         """
         try:
             yield self.retrieve(identifier)
+            return True
         except exceptions.NotFound:
             return False
-
-        return True
 
     @gen.coroutine
     def items(self):
