@@ -50,11 +50,9 @@ class Registry:
         if collection_name is not None:
             collection_name = collection_name
         elif hasattr(typ, "__collection_name__"):
-            collection_name = typ.__collection_name__
+            pass
         else:
             collection_name = typ.__name__.lower() + "s"
-
-        self._registered_types[collection_name] = typ
 
     def __getitem__(self, collection_name):
         """Returns the class from the collection name with the
