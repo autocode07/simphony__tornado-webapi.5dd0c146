@@ -15,6 +15,7 @@ class Registry:
 
     @authenticator.setter
     def authenticator(self, authenticator):
+        """TODO: Implement this function"""
         self._authenticator = authenticator
 
     def register(self, typ, collection_name=None):
