@@ -57,6 +57,7 @@ class Resource:
         raise NotImplementedError()
 
     @gen.coroutine
+    @gen.coroutine
     def retrieve(self, identifier):
         """Called to retrieve a specific resource given its
         identifier. Correspond to a GET operation on the resource URL.
