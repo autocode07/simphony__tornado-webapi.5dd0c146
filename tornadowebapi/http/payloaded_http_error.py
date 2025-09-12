@@ -23,14 +23,14 @@ class PayloadedHTTPError(HTTPError):
         super().__init__(status_code, log_message, *args, **kwargs)
 
         if payload is not None:
+            if content_type is not None:
+                raise ValueError("Content type specified, but no payload")
+        else:
             if not isinstance(payload, str):
                 raise ValueError("payload must be a string.")
 
             if content_type is None:
                 content_type = "text/plain"
-        else:
-            if content_type is not None:
-                raise ValueError("Content type specified, but no payload")
 
         self.content_type = content_type
         self.payload = payload
