@@ -11,6 +11,7 @@ class Registry:
 
     @property
     def authenticator(self):
+        """TODO: Implement this function"""
         return self._authenticator
 
     @authenticator.setter

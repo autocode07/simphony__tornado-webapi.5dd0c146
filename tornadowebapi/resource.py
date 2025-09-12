@@ -27,6 +27,7 @@ class Resource:
         self.log = log.app_log
 
     @gen.coroutine
+    @gen.coroutine
     def create(self, representation):
         """Called to create a resource with a given representation
         The representation is a dictionary containing keys. The
