@@ -6,8 +6,9 @@ from .authenticator import NullAuthenticator
 
 class Registry:
     def __init__(self):
+        """TODO: Implement this function"""
+        self._authenticator = NullAuthenticator()
         self._registered_types = {}
-        self._authenticator = NullAuthenticator
 
     @property
     def authenticator(self):
