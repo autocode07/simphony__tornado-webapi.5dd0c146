@@ -3,6 +3,11 @@ from tornado import gen, log
 from . import exceptions
 
 
+from tornado import gen, log
+
+from . import exceptions
+
+
 class Resource:
     """Base class for resources.
     To implement a new Resource class, inherit from this subclass
@@ -12,6 +17,7 @@ class Resource:
     The Resource exports two member vars: application and current_user.
     They are equivalent to the members in the tornado web handler.
     """
+
     def __init__(self, application, current_user):
         """Initializes the Resource with a given application and user instance
 
@@ -24,7 +30,6 @@ class Resource:
         """
         self.application = application
         self.current_user = current_user
-        self.log = log.app_log
 
     @gen.coroutine
     def create(self, representation):
@@ -150,12 +155,7 @@ class Resource:
         -------
         bool: True if found, False otherwise.
         """
-        try:
-            yield self.retrieve(identifier)
-        except exceptions.NotFound:
-            return False
-
-        return True
+        raise NotImplementedError()
 
     @gen.coroutine
     def items(self):
@@ -179,4 +179,4 @@ class Resource:
         Instead, a dictionary with the key "items" and value as this list
         will be returned.
         """
-        return []
+        raise NotImplementedError()
